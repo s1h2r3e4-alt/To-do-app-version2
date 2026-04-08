@@ -13,14 +13,14 @@ function App() {
   let DelOnClick=(todoItemName)=>{
     console.log(`deleted item is${todoItemName}`)
     const newDelItem=todoItems.filter(item=>item.itemName!==todoItemName)
-    setItem(newDelItem)//fil meth returns only true value
+    setItem(newDelItem)//filter method  returns only true value
   }
   
   return (
      <center >
       <AppName />
       <AddTodo handleOnKey={onClickButton}/>
-      {todoItems.length===0 &&<Welcome></Welcome>}
+      <Welcome todoItems={todoItems}></Welcome>
       <TodoItems todoItems={todoItems} DelOnClick={DelOnClick}/>
     </center>)
 }
