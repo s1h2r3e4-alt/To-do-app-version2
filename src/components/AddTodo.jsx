@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react'
+import { useContext, useRef, useState } from 'react'
 import styles from './AppName.module.css'
 import { useFormState } from 'react-dom';
 import { BiAddToQueue } from "react-icons/bi";
+import { TodoItemsContext } from '../store/Todo-items-store';
 
-function AddTodo({handleOnKey}){
+function AddTodo(){
+    const {addItem}=useContext(TodoItemsContext)
     const TodoNameElement=useRef();
     const TodoDateElement=useRef();
    
@@ -11,12 +13,9 @@ function AddTodo({handleOnKey}){
         event.preventDefault();
         const TodoName=TodoNameElement.current.value;
         const TodoDate=TodoDateElement.current.value;
-         TodoNameElement.current.value=""
+        TodoNameElement.current.value=""
         TodoDateElement.current.value=""
-        handleOnKey(TodoName,TodoDate);
-        
-        
-    }
+        addItem(TodoName,TodoDate); }
 
     return <div className="row kg-row">
           <div className="col-5"><input type='text'className={styles.inp}

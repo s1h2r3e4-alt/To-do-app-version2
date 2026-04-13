@@ -5,23 +5,27 @@ import TodoItem from './components/TodoItem'
 import TodoItems from './components/TodoItems'
 import './App.css'
 import Welcome from './components/Welcome'
+import { TodoItemsContext } from './store/Todo-items-store'
 function App() {
   const [todoItems, setItem] = useState([])
-  let onClickButton=(name,itemdueDate)=>{
+  let addItem=(name,itemdueDate)=>{
           const newItem=[...todoItems,{itemName:name,dueDate:itemdueDate,}]
           setItem(newItem); }
-  let DelOnClick=(todoItemName)=>{
-    console.log(`deleted item is${todoItemName}`)
+  let DelItem=(todoItemName)=>{
+    console.log(`deleted item is ${todoItemName}`)
     const newDelItem=todoItems.filter(item=>item.itemName!==todoItemName)
-    setItem(newDelItem)//filter method  returns only true value
+    setItem(newDelItem)//filter method returns only true value
   }
-  
+ 
   return (
-     <center >
-      <AppName />
-      <AddTodo handleOnKey={onClickButton}/>
-      <Welcome todoItems={todoItems}></Welcome>
-      <TodoItems todoItems={todoItems} DelOnClick={DelOnClick}/>
-    </center>)
+    <TodoItemsContext.Provider value={{todoItems,addItem,DelItem}}>
+     <center>
+      <AppName/>
+      <AddTodo/>
+      <Welcome></Welcome>
+      <TodoItems/>
+    </center>
+    </TodoItemsContext.Provider>)
+
 }
 export default App
